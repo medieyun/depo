@@ -1,0 +1,465 @@
+<section id="view-dashboard">
+  <!-- Loading State -->
+  <div id="dashboard-loading" class="bg-white rounded-2xl p-12 border border-slate-200/80 shadow-xs text-center max-w-xl mx-auto my-8">
+    <div class="w-14 h-14 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-sky-100">
+      <i class="fa-solid fa-arrows-rotate text-2xl animate-spin"></i>
+    </div>
+    <h2 id="loading-title" class="text-lg font-bold text-slate-800">Memuat v_cable_transaction.csv...</h2>
+    <p class="text-sm text-slate-500 mt-1.5">
+      Sedang membaca dataset awal dari direktori yang sama.
+    </p>
+  </div>
+
+  <!-- Empty State -->
+  <div id="dashboard-empty" class="hidden bg-white rounded-2xl p-12 border border-slate-200/80 shadow-xs text-center max-w-xl mx-auto my-8">
+    <div class="w-14 h-14 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-sky-100">
+      <i class="fa-solid fa-file-csv text-2xl"></i>
+    </div>
+    <h2 id="empty-title" class="text-lg font-bold text-slate-800">Belum Ada Data Transaksi</h2>
+    <p id="empty-desc" class="text-sm text-slate-500 mt-1.5 mb-6">
+      Pastikan file CSV berada di direktori yang sama.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <button
+        type="button"
+        id="btn-empty-reload"
+        onclick="DataModule.loadCSV(AppState.activeModule, true)"
+        class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm px-4 py-2.5 rounded-xl border border-slate-200 transition"
+      >
+        <i class="fa-solid fa-arrows-rotate"></i>
+        <span id="empty-reload-label">Muat Ulang CSV</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Analytics Content -->
+  <div id="dashboard-content" class="hidden space-y-6">
+    <!-- INFO RENTANG TANGGAL TRANSAKSI / INFO INVENTARIS -->
+    <div class="bg-white rounded-2xl px-5 py-3.5 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+        <i id="period-icon" class="fa-regular fa-calendar-check text-sky-600 text-sm"></i>
+        <span id="period-label">Periode Data Terfilter:</span>
+      </div>
+      <div id="period-badges" class="flex flex-wrap items-center gap-4 text-xs">
+        <div class="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200/80">
+          <span class="text-slate-500">Tanggal Awal Transaksi: </span>
+          <strong id="info-min-date" class="text-slate-800">-</strong>
+        </div>
+        <div class="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200/80">
+          <span class="text-slate-500">Tanggal Akhir Transaksi: </span>
+          <strong id="info-max-date" class="text-slate-800">-</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div id="kpi-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+        <div class="flex items-start justify-between">
+          <div>
+            <p id="kpi-inbound-title" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Inbound</p>
+            <h3 id="kpi-inbound-val" class="text-2xl font-bold text-slate-900 mt-1.5">0</h3>
+            <p id="kpi-inbound-sub" class="text-xs font-semibold text-emerald-600 mt-1">0 km (0 tx)</p>
+          </div>
+          <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100">
+            <i id="kpi-inbound-icon" class="fa-solid fa-arrow-down-left text-base"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+        <div class="flex items-start justify-between">
+          <div>
+            <p id="kpi-outbound-title" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Outbound</p>
+            <h3 id="kpi-outbound-val" class="text-2xl font-bold text-slate-900 mt-1.5">0</h3>
+            <p id="kpi-outbound-sub" class="text-xs font-semibold text-amber-600 mt-1">0 km (0 tx)</p>
+          </div>
+          <div class="p-3 bg-amber-50 text-amber-600 rounded-xl border border-amber-100">
+            <i id="kpi-outbound-icon" class="fa-solid fa-arrow-up-right text-base"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+        <div class="flex items-start justify-between">
+          <div>
+            <p id="kpi-net-title" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Net Flow (Selisih)</p>
+            <h3 id="kpi-net-val" class="text-2xl font-bold text-slate-900 mt-1.5">0</h3>
+            <p id="kpi-net-sub" class="text-xs font-semibold text-sky-600 mt-1">0 km</p>
+          </div>
+          <div class="p-3 bg-sky-50 text-sky-600 rounded-xl border border-sky-100">
+            <i id="kpi-net-icon" class="fa-solid fa-scale-balanced text-base"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+        <div class="flex items-start justify-between">
+          <div>
+            <p id="kpi-tx-title" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Transaksi</p>
+            <h3 id="kpi-total-tx" class="text-2xl font-bold text-slate-900 mt-1.5">0</h3>
+            <p id="kpi-avg-sub" class="text-xs font-medium text-indigo-600 mt-1">Rata-rata: 0 m/tx</p>
+          </div>
+          <div class="p-3 bg-indigo-50 text-indigo-600 rounded-xl border border-indigo-100">
+            <i class="fa-solid fa-layer-group text-base"></i>
+          </div>
+        </div>
+      </div>
+
+      <div id="kpi-wo-card" class="hidden bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Rata-rata Penyelesaian WO</p>
+            <h3 id="kpi-wo-val" class="text-2xl font-bold text-slate-900 mt-1.5">-</h3>
+            <p id="kpi-wo-sub" class="text-xs font-medium text-purple-600 mt-1 truncate">Rentang tgl_transaksi &rarr; Tgl Approve</p>
+          </div>
+          <div class="p-3 bg-purple-50 text-purple-600 rounded-xl border border-purple-100 shrink-0">
+            <i class="fa-solid fa-stopwatch text-base"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW 1: TREN / CABLE TYPE & MANUFACTURER -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 id="chart-trend-title" class="text-base font-bold text-slate-800">Tren Volume Inbound vs Outbound</h2>
+            <p id="chart-trend-sub" class="text-xs text-slate-500">Panjang kabel (km) berdasarkan waktu transaksi</p>
+          </div>
+          <span id="badge-trend-year" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">
+            Semua Tahun
+          </span>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="chartTrend"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col">
+        <div class="mb-4">
+          <h2 id="chart-mfg-title" class="text-base font-bold text-slate-800">Volume per Manufacturer</h2>
+          <p id="chart-mfg-sub" class="text-xs text-slate-500">Perbandingan panjang (km) Inbound &amp; Outbound per pabrikan</p>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="chartManufacturer"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW 2: CABLE TYPE/KATEGORI, ARMORING/SUB-KATEGORI & CORE TYPE/TOP ITEMS -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col">
+        <div class="mb-4">
+          <h2 id="chart-cat1-title" class="text-base font-bold text-slate-800">Proporsi Cable Type</h2>
+          <p id="chart-cat1-sub" class="text-xs text-slate-500">Total panjang kabel (km) per tipe kabel</p>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="chartCat1"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col">
+        <div class="mb-4">
+          <h2 id="chart-cat2-title" class="text-base font-bold text-slate-800">Distribusi Armoring</h2>
+          <p id="chart-cat2-sub" class="text-xs text-slate-500">Perbandingan Inbound &amp; Outbound (km)</p>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="chartCat2"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-12 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col">
+        <div class="mb-4">
+          <h2 id="chart-cat3-title" class="text-base font-bold text-slate-800">Distribusi Core Type</h2>
+          <p id="chart-cat3-sub" class="text-xs text-slate-500">Perbandingan Inbound &amp; Outbound (km) per jenis core serat optik</p>
+        </div>
+        <div class="relative h-96 w-full">
+          <canvas id="chartCat3"></canvas>
+        </div>
+      </div>
+
+      <div id="tank-occupancy-card" class="hidden lg:col-span-12 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-800">Okupansi Tank Penyimpanan Kabel per Lokasi Depo (Stacked)</h2>
+            <p class="text-xs text-slate-500">Stacked column summary kolom Length (m) berdasarkan isi posisi Tank Inner dan Tank Outer pada masing-masing nomor/isi tank</p>
+          </div>
+          <span id="badge-tank-count" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 self-start">
+            0 Depo • 0 Tank
+          </span>
+        </div>
+        <div id="tank-depo-charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      </div>
+
+      <div id="rack-occupancy-card" class="hidden lg:col-span-12 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-800">Okupansi Rack / Position Penyimpanan Kits per Lokasi Depo</h2>
+            <p class="text-xs text-slate-500">Perbandingan total <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">Quantity (unit)</code> dan <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">Weight (KG)</code> berdasarkan posisi rack pada masing-masing lokasi depo</p>
+          </div>
+          <span id="badge-rack-count" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 self-start">
+            0 Depo • 0 Rack
+          </span>
+        </div>
+        <div id="rack-depo-charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      </div>
+    </div>
+
+    <!-- RINGKASAN LOKASI DEPO -->
+    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+      <div class="mb-4">
+        <h2 id="depo-section-title" class="text-base font-bold text-slate-800">Ringkasan Aktivitas per Lokasi Depo</h2>
+        <p id="depo-section-sub" class="text-xs text-slate-500">Proporsi volume masuk dan keluar di masing-masing depo</p>
+      </div>
+      <div id="depo-summary-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- REKAPITULASI PANJANG (MTR) BERDASARKAN MANUFACTURER, CABLE TYPE, ARMORING & CORE TYPE (TRANSAKSI KABEL) -->
+    <div id="cable-tx-spec-recap-card" class="hidden bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-800">Rekapitulasi Panjang Kabel (mtr) per Spesifikasi</h2>
+          <p class="text-xs text-slate-500">Menghitung <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">Inbound (m)</code>, <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">Outbound (m)</code>, dan <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">Net Flow (m)</code> berdasarkan Manufacturer, Cable Type, Armoring &amp; Core Type</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="cable-tx-recap-search"
+              oninput="RecapModule.renderCableTxFilter()"
+              placeholder="Cari manufacturer / tipe / core..."
+              class="w-full sm:w-64 pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-sky-500"
+            />
+          </div>
+          <span id="cable-tx-recap-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 whitespace-nowrap">
+            0 Spesifikasi
+          </span>
+          <button
+            type="button"
+            onclick="ExportModule.downloadRecapXLSX('cable_tx')"
+            class="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-xl transition inline-flex items-center gap-1.5 shadow-xs whitespace-nowrap"
+          >
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Unduh XLSX</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+        <table class="fit-table w-full text-left border-collapse">
+          <thead id="cable-tx-recap-head" class="bg-slate-50 border-b border-slate-200 font-semibold uppercase tracking-wider text-slate-500"></thead>
+          <tbody id="cable-tx-recap-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+          <tfoot id="cable-tx-recap-foot" class="bg-slate-100/95 border-t-2 border-slate-300 font-bold text-slate-800"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- REKAPITULASI QTY BERDASARKAN PART NUMBER & TYPE (TRANSAKSI KIT) -->
+    <div id="kits-tx-part-recap-card" class="hidden bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-800">Rekapitulasi Jumlah Qty per Part Number &amp; Type</h2>
+          <p class="text-xs text-slate-500">Menghitung <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">Inbound Qty</code>, <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">Outbound Qty</code>, dan <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">Net Flow</code> (diurutkan berdasarkan Type &amp; Part Number)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="kits-tx-recap-search"
+              oninput="RecapModule.renderKitsTxFilter()"
+              placeholder="Cari part number / item / type..."
+              class="w-full sm:w-64 pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+          <span id="kits-tx-recap-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap">
+            0 Item
+          </span>
+          <button
+            type="button"
+            onclick="ExportModule.downloadRecapXLSX('kits_tx')"
+            class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition inline-flex items-center gap-1.5 shadow-xs whitespace-nowrap"
+          >
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Unduh XLSX</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+        <table class="fit-table w-full text-left border-collapse">
+          <thead id="kits-tx-recap-head" class="bg-slate-50 border-b border-slate-200 font-semibold uppercase tracking-wider text-slate-500"></thead>
+          <tbody id="kits-tx-recap-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+          <tfoot id="kits-tx-recap-foot" class="bg-slate-100/95 border-t-2 border-slate-300 font-bold text-slate-800"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- REKAPITULASI SEGMEN & LENGTH PER DEPO (STOK KABEL - CABLE STATUS = SPARE) -->
+    <div id="cable-spare-depo-recap-card" class="hidden bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-800">Rekapitulasi Segmen &amp; Panjang Kabel Spare per Lokasi Depo</h2>
+          <p class="text-xs text-slate-500">Hanya menghitung stok dengan <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">cable_status = spare</code> berdasarkan Manufacturer, Cable Type, Armoring, Core Type, dan # Core</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="cable-spare-recap-search"
+              oninput="RecapModule.renderCableStatusFilter('spare')"
+              placeholder="Cari manufacturer / tipe / core..."
+              class="w-full sm:w-64 pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </div>
+          <span id="cable-spare-recap-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 whitespace-nowrap">
+            0 Spesifikasi
+          </span>
+          <button
+            type="button"
+            onclick="ExportModule.downloadRecapXLSX('cable_spare')"
+            class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-xl transition inline-flex items-center gap-1.5 shadow-xs whitespace-nowrap"
+          >
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Unduh XLSX</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+        <table class="fit-table w-full text-left border-collapse">
+          <thead id="cable-spare-recap-head" class="bg-slate-50 border-b border-slate-200 font-semibold uppercase tracking-wider text-slate-500"></thead>
+          <tbody id="cable-spare-recap-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+          <tfoot id="cable-spare-recap-foot" class="bg-slate-100/95 border-t-2 border-slate-300 font-bold text-slate-800"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- REKAPITULASI SEGMEN & LENGTH PER DEPO (STOK KABEL - CABLE STATUS = REMAINING) -->
+    <div id="cable-remaining-depo-recap-card" class="hidden bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-800">Rekapitulasi Segmen &amp; Panjang Kabel Remaining per Lokasi Depo</h2>
+          <p class="text-xs text-slate-500">Hanya menghitung stok dengan <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">cable_status = remaining</code> berdasarkan Manufacturer, Cable Type, Armoring, Core Type, dan # Core</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="cable-remaining-recap-search"
+              oninput="RecapModule.renderCableStatusFilter('remaining')"
+              placeholder="Cari manufacturer / tipe / core..."
+              class="w-full sm:w-64 pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-amber-500"
+            />
+          </div>
+          <span id="cable-remaining-recap-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">
+            0 Spesifikasi
+          </span>
+          <button
+            type="button"
+            onclick="ExportModule.downloadRecapXLSX('cable_remaining')"
+            class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl transition inline-flex items-center gap-1.5 shadow-xs whitespace-nowrap"
+          >
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Unduh XLSX</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+        <table class="fit-table w-full text-left border-collapse">
+          <thead id="cable-remaining-recap-head" class="bg-slate-50 border-b border-slate-200 font-semibold uppercase tracking-wider text-slate-500"></thead>
+          <tbody id="cable-remaining-recap-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+          <tfoot id="cable-remaining-recap-foot" class="bg-slate-100/95 border-t-2 border-slate-300 font-bold text-slate-800"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- REKAPITULASI SEGMEN & LENGTH PER DEPO (STOK KABEL - CABLE STATUS = SCRAP) -->
+    <div id="cable-scrap-depo-recap-card" class="hidden bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-800">Rekapitulasi Segmen &amp; Panjang Kabel Scrap per Lokasi Depo</h2>
+          <p class="text-xs text-slate-500">Hanya menghitung stok dengan <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">cable_status = scrap</code> berdasarkan Manufacturer, Cable Type, Armoring, Core Type, dan # Core</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="cable-scrap-recap-search"
+              oninput="RecapModule.renderCableStatusFilter('scrap')"
+              placeholder="Cari manufacturer / tipe / core..."
+              class="w-full sm:w-64 pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-rose-500"
+            />
+          </div>
+          <span id="cable-scrap-recap-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">
+            0 Spesifikasi
+          </span>
+          <button
+            type="button"
+            onclick="ExportModule.downloadRecapXLSX('cable_scrap')"
+            class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition inline-flex items-center gap-1.5 shadow-xs whitespace-nowrap"
+          >
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Unduh XLSX</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+        <table class="fit-table w-full text-left border-collapse">
+          <thead id="cable-scrap-recap-head" class="bg-slate-50 border-b border-slate-200 font-semibold uppercase tracking-wider text-slate-500"></thead>
+          <tbody id="cable-scrap-recap-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+          <tfoot id="cable-scrap-recap-foot" class="bg-slate-100/95 border-t-2 border-slate-300 font-bold text-slate-800"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- REKAPITULASI UNIT PART NUMBER PER LOKASI DEPO (STOK KIT - TYPE TIDAK KOSONG) -->
+    <div id="kits-part-depo-recap-card" class="hidden bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-800">Rekapitulasi Jumlah Unit Part Number per Lokasi Depo</h2>
+          <p class="text-xs text-slate-500">Hanya menghitung item Stok Kit dengan kolom <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">type</code> yang terisi (tidak kosong)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="kits-recap-search"
+              oninput="RecapModule.renderKitsPartFilter()"
+              placeholder="Cari part number / item / type..."
+              class="w-full sm:w-64 pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+          <span id="kits-recap-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
+            0 Part Number
+          </span>
+          <button
+            type="button"
+            onclick="ExportModule.downloadRecapXLSX('kits_part_depo')"
+            class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition inline-flex items-center gap-1.5 shadow-xs whitespace-nowrap"
+          >
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Unduh XLSX</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+        <table class="fit-table w-full text-left border-collapse">
+          <thead id="kits-recap-head" class="bg-slate-50 border-b border-slate-200 font-semibold uppercase tracking-wider text-slate-500"></thead>
+          <tbody id="kits-recap-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+          <tfoot id="kits-recap-foot" class="bg-slate-100/95 border-t-2 border-slate-300 font-bold text-slate-800"></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

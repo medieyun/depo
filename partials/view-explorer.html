@@ -1,0 +1,88 @@
+<section id="view-explorer" class="hidden">
+  <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+    <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 id="table-title" class="text-base font-bold text-slate-800">Rincian Transaksi Kabel Laut</h2>
+        <p id="table-sub" class="text-xs text-slate-500 mt-0.5">
+          Menampilkan seluruh kolom termasuk ship_name, project_name, dan system
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="table-search-input"
+            placeholder="Cari data di dalam tabel..."
+            class="w-full sm:w-72 pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+        </div>
+        <button
+          type="button"
+          id="btn-export-csv"
+          class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs"
+        >
+          <i class="fa-solid fa-download"></i>
+          <span>Unduh CSV</span>
+        </button>
+        <button
+          type="button"
+          id="btn-export-xlsx"
+          class="px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs"
+        >
+          <i class="fa-solid fa-file-excel"></i>
+          <span>Unduh XLSX</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="fit-table w-full text-left border-collapse">
+        <thead id="table-head"></thead>
+        <tbody id="table-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+        <tfoot id="table-foot"></tfoot>
+      </table>
+    </div>
+
+    <div class="p-4 border-t border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
+      <div id="table-pagination-info">
+        Menampilkan <strong>0 - 0</strong> dari <strong>0</strong> baris
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1.5">
+          <label for="rows-per-page" class="text-slate-500">Baris:</label>
+          <select
+            id="rows-per-page"
+            class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          >
+            <option value="15" selected>15</option>
+            <option value="30">30</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="-1">Semua</option>
+          </select>
+        </div>
+
+        <div id="pagination-controls" class="flex items-center gap-1.5">
+          <button
+            type="button"
+            id="btn-prev-page"
+            class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition"
+          >
+            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+          </button>
+          <span id="page-indicator" class="font-semibold text-slate-700 px-2">1 / 1</span>
+          <button
+            type="button"
+            id="btn-next-page"
+            class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition"
+          >
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

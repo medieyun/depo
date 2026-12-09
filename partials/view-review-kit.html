@@ -1,0 +1,55 @@
+<section id="view-review_kit" class="hidden">
+  <div id="kits-stock-availability-card" class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h2 class="text-base font-bold text-slate-800">Rekap Ketersediaan &amp; Usulan Penambahan Stok Kit</h2>
+          <a
+            href="./min_kits_requirement.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-lg transition"
+            title="Buka dokumen min_kits_requirement.pdf"
+          >
+            <i class="fa-solid fa-file-pdf text-rose-600"></i>
+            <span>Dasar Perhitungan Kit</span>
+          </a>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">
+          Kalkulasi berdasarkan <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">Depo Telkom Batam &amp; Makassar</code> untuk 7 Type aktif (mengecualikan <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-semibold">Note</code> diawali OBSOLETE KIT)
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="text"
+            id="kits-avail-search"
+            oninput="RecapModule.renderKitsAvailabilityFilter()"
+            placeholder="Cari part number / item / prioritas..."
+            class="w-full sm:w-64 pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+        </div>
+        <span id="kits-avail-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
+          0 Item
+        </span>
+        <button
+          type="button"
+          onclick="ExportModule.downloadRecapXLSX('kits_avail')"
+          class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition inline-flex items-center gap-1.5 shadow-xs whitespace-nowrap"
+        >
+          <i class="fa-solid fa-file-excel"></i>
+          <span>Unduh XLSX</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+      <table class="fit-table w-full text-left border-collapse">
+        <thead id="kits-avail-head" class="bg-slate-50 border-b border-slate-200 font-semibold uppercase tracking-wider text-slate-500"></thead>
+        <tbody id="kits-avail-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+        <tfoot id="kits-avail-foot" class="bg-slate-100/95 border-t-2 border-slate-300 font-bold text-slate-800"></tfoot>
+      </table>
+    </div>
+  </div>
+</section>

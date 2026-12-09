@@ -1,0 +1,113 @@
+<header class="bg-slate-900 text-white sticky top-0 z-30 border-b border-slate-800 shadow-md">
+  <div class="w-full px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between py-3.5 gap-3">
+      <!-- Brand & Module Switcher -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+        <div class="flex items-center gap-3">
+          <div id="brand-icon-box" class="bg-sky-500/20 border border-sky-400/30 p-2.5 rounded-xl text-sky-400 transition-colors">
+            <i id="brand-icon" class="fa-solid fa-anchor text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+                System Analitik <span id="brand-accent" class="text-sky-400">Depo SKKL</span>
+              </h1>
+              <span id="brand-badge" class="text-[10px] font-semibold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-500/30 px-2 py-0.5 rounded-full">
+                Transaksi Kabel
+              </span>
+            </div>
+            <p id="brand-subtitle" class="text-xs text-slate-400 hidden sm:block">
+              Sistem Analitik Logistik Kabel Laut &amp; Manajemen Inventaris Depo
+            </p>
+          </div>
+        </div>
+
+        <!-- Pengalih Modul (Transaksi Kabel / Transaksi Kit / Stok Kabel / Stok Kit) -->
+        <div class="flex items-center bg-slate-950/70 p-1 rounded-xl border border-slate-700/80 self-start sm:self-auto overflow-x-auto">
+          <button
+            type="button"
+            id="mod-btn-cable"
+            onclick="AppModule.switchModule('cable')"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-sky-600 text-white shadow-xs whitespace-nowrap"
+          >
+            <i class="fa-solid fa-network-wired"></i>
+            <span>Transaksi Kabel</span>
+          </button>
+          <button
+            type="button"
+            id="mod-btn-kits"
+            onclick="AppModule.switchModule('kits')"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white whitespace-nowrap"
+          >
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Transaksi Kit</span>
+          </button>
+          <button
+            type="button"
+            id="mod-btn-stock"
+            onclick="AppModule.switchModule('stock')"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white whitespace-nowrap"
+          >
+            <i class="fa-solid fa-warehouse"></i>
+            <span>Stok Kabel</span>
+          </button>
+          <button
+            type="button"
+            id="mod-btn-kits_stock"
+            onclick="AppModule.switchModule('kits_stock')"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white whitespace-nowrap"
+          >
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <span>Stok Kit</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Multi-Page Navigation Tabs -->
+      <nav class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 overflow-x-auto self-start xl:self-auto">
+        <button
+          type="button"
+          id="tab-btn-dashboard"
+          onclick="AppModule.switchTab('dashboard')"
+          class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-sky-600 text-white shadow-sm"
+        >
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard Analitik</span>
+        </button>
+
+        <button
+          type="button"
+          id="tab-btn-explorer"
+          onclick="AppModule.switchTab('explorer')"
+          class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700/60"
+        >
+          <i class="fa-solid fa-table"></i>
+          <span id="nav-table-label">Tabel Transaksi</span>
+          <span id="nav-tx-count" class="ml-1 text-[11px] bg-slate-900/60 px-2 py-0.5 rounded-full text-slate-300">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="tab-btn-review_kabel"
+          onclick="AppModule.switchTab('review_kabel')"
+          class="hidden tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700/60"
+        >
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span>Review Kabel</span>
+          <span id="nav-review-kabel-count" class="ml-1 text-[11px] bg-slate-900/60 px-2 py-0.5 rounded-full text-slate-300">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="tab-btn-review_kit"
+          onclick="AppModule.switchTab('review_kit')"
+          class="hidden tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700/60"
+        >
+          <i class="fa-solid fa-clipboard-check"></i>
+          <span>Review Kit</span>
+          <span id="nav-review-kit-count" class="ml-1 text-[11px] bg-slate-900/60 px-2 py-0.5 rounded-full text-slate-300">0</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,266 @@
+<div id="global-filter-bar" class="bg-white border-b border-slate-200 shadow-xs">
+  <div class="w-full px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <!-- Filter Multiple Choice Dropdown (Tahun / Tipe Kabel / Kategori Kits) -->
+      <div class="relative" id="year-dropdown-wrapper">
+        <div id="primary-filter-header" class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+          <i class="fa-regular fa-calendar text-sky-600"></i>
+          <span>Filter Tahun (tgl_transaksi)</span>
+        </div>
+        <button
+          type="button"
+          id="year-dropdown-btn"
+          onclick="FilterModule.toggleDropdown('year')"
+          class="w-full sm:w-64 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3.5 py-2 font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none flex items-center justify-between gap-2 transition"
+        >
+          <span id="year-dropdown-label" class="truncate">Semua Tahun</span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+        </button>
+
+        <!-- Menu Popover Multiple Choice -->
+        <div
+          id="year-dropdown-menu"
+          class="hidden absolute left-0 mt-1.5 w-64 bg-white border border-slate-200 rounded-xl shadow-lg z-40 p-2 space-y-1"
+        >
+          <div class="px-2 py-1 border-b border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+            <span id="popover-filter-title">Pilih Tahun (Multiple)</span>
+            <button
+              type="button"
+              id="btn-select-all-years"
+              onclick="FilterModule.selectAll('year')"
+              class="text-sky-600 hover:underline"
+            >
+              Semua Tahun
+            </button>
+          </div>
+          <div id="year-filter-container" class="max-h-52 overflow-y-auto space-y-0.5 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Filter Dimensi Lainnya -->
+      <div id="secondary-filters-grid" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+        <div id="filter-jenis-wrapper">
+          <label id="label-filter-dim1" for="filter-jenis" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+            Jenis Transaksi
+          </label>
+          <select
+            id="filter-jenis"
+            class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none"
+          >
+            <option value="ALL">Semua Jenis</option>
+            <option value="inbound">Inbound (Masuk)</option>
+            <option value="outbound">Outbound (Keluar)</option>
+          </select>
+        </div>
+
+        <div id="filter-core-wrapper" class="hidden">
+          <label for="filter-core" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+            Core Type
+          </label>
+          <select
+            id="filter-core"
+            class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-teal-500 focus:outline-none"
+          >
+            <option value="ALL">Semua Core Type</option>
+          </select>
+        </div>
+
+        <div id="filter-status-wrapper" class="hidden relative">
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+            Cable Status
+          </label>
+          <button
+            type="button"
+            id="status-dropdown-btn"
+            onclick="FilterModule.toggleDropdown('status')"
+            class="w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-teal-500 focus:outline-none flex items-center justify-between gap-2 transition text-left"
+          >
+            <span id="status-dropdown-label" class="truncate">spare</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0"></i>
+          </button>
+          <div
+            id="status-dropdown-menu"
+            class="hidden absolute left-0 mt-1.5 w-60 max-w-[85vw] bg-white border border-slate-200 rounded-xl shadow-lg z-40 p-2 space-y-1"
+          >
+            <div class="px-2 py-1 border-b border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+              <span>Pilih Cable Status (Multiple)</span>
+              <button
+                type="button"
+                id="btn-select-all-statuses"
+                onclick="FilterModule.selectAll('status')"
+                class="text-teal-600 hover:underline"
+              >
+                Semua Status
+              </button>
+            </div>
+            <div id="status-filter-container" class="max-h-52 overflow-y-auto space-y-0.5 pt-1"></div>
+          </div>
+        </div>
+
+        <div id="filter-tankinner-wrapper" class="hidden">
+          <label for="filter-tankinner" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+            Tank Inner
+          </label>
+          <select
+            id="filter-tankinner"
+            class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-teal-500 focus:outline-none"
+          >
+            <option value="ALL">Semua Tank Inner</option>
+          </select>
+        </div>
+
+        <div id="filter-tankouter-wrapper" class="hidden">
+          <label for="filter-tankouter" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+            Tank Outer
+          </label>
+          <select
+            id="filter-tankouter"
+            class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-teal-500 focus:outline-none"
+          >
+            <option value="ALL">Semua Tank Outer</option>
+          </select>
+        </div>
+
+        <!-- Multiple Choice Dropdown: Item Name (Stok Kit) -->
+        <div id="filter-itemname-wrapper" class="hidden relative">
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+            Item Name
+          </label>
+          <button
+            type="button"
+            id="itemname-dropdown-btn"
+            onclick="FilterModule.toggleDropdown('itemname')"
+            class="w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none flex items-center justify-between gap-2 transition text-left"
+          >
+            <span id="itemname-dropdown-label" class="truncate">Semua Item Name</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0"></i>
+          </button>
+          <div
+            id="itemname-dropdown-menu"
+            class="hidden absolute left-0 mt-1.5 w-72 max-w-[85vw] bg-white border border-slate-200 rounded-xl shadow-lg z-40 p-2 space-y-1.5"
+          >
+            <div class="px-2 py-1 border-b border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+              <span>Pilih Item Name (Multiple)</span>
+              <button
+                type="button"
+                onclick="FilterModule.selectAll('itemname')"
+                class="text-emerald-600 hover:underline"
+              >
+                Semua Item
+              </button>
+            </div>
+            <div class="relative px-1">
+              <i class="fa-solid fa-magnifying-glass text-slate-400 text-[11px] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                type="text"
+                id="itemname-search-input"
+                oninput="FilterModule.filterPopoverList('itemname', this.value)"
+                placeholder="Cari item name..."
+                class="w-full pl-8 pr-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+            <div id="itemname-filter-container" class="max-h-48 overflow-y-auto space-y-0.5 pt-0.5"></div>
+          </div>
+        </div>
+
+        <!-- Multiple Choice Dropdown: Part Number (Stok Kit) -->
+        <div id="filter-partnum-wrapper" class="hidden relative">
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+            Part Number
+          </label>
+          <button
+            type="button"
+            id="partnum-dropdown-btn"
+            onclick="FilterModule.toggleDropdown('partnum')"
+            class="w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none flex items-center justify-between gap-2 transition text-left"
+          >
+            <span id="partnum-dropdown-label" class="truncate">Semua Part Number</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0"></i>
+          </button>
+          <div
+            id="partnum-dropdown-menu"
+            class="hidden absolute left-0 mt-1.5 w-72 max-w-[85vw] bg-white border border-slate-200 rounded-xl shadow-lg z-40 p-2 space-y-1.5"
+          >
+            <div class="px-2 py-1 border-b border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+              <span>Pilih Part Number (Multiple)</span>
+              <button
+                type="button"
+                onclick="FilterModule.selectAll('partnum')"
+                class="text-emerald-600 hover:underline"
+              >
+                Semua Part
+              </button>
+            </div>
+            <div class="relative px-1">
+              <i class="fa-solid fa-magnifying-glass text-slate-400 text-[11px] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                type="text"
+                id="partnum-search-input"
+                oninput="FilterModule.filterPopoverList('partnum', this.value)"
+                placeholder="Cari part number..."
+                class="w-full pl-8 pr-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+            <div id="partnum-filter-container" class="max-h-48 overflow-y-auto space-y-0.5 pt-0.5"></div>
+          </div>
+        </div>
+
+        <!-- Multiple Choice Dropdown: Lokasi Depo -->
+        <div id="filter-depo-wrapper" class="relative">
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+            Lokasi Depo
+          </label>
+          <button
+            type="button"
+            id="depo-dropdown-btn"
+            onclick="FilterModule.toggleDropdown('depo')"
+            class="w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none flex items-center justify-between gap-2 transition text-left"
+          >
+            <span id="depo-dropdown-label" class="truncate">Semua Depo</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0"></i>
+          </button>
+          <div
+            id="depo-dropdown-menu"
+            class="hidden absolute left-0 mt-1.5 w-64 max-w-[85vw] bg-white border border-slate-200 rounded-xl shadow-lg z-40 p-2 space-y-1"
+          >
+            <div class="px-2 py-1 border-b border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+              <span>Pilih Lokasi Depo (Multiple)</span>
+              <button
+                type="button"
+                id="btn-select-all-depos"
+                onclick="FilterModule.selectAll('depo')"
+                class="text-sky-600 hover:underline"
+              >
+                Semua Depo
+              </button>
+            </div>
+            <div id="depo-filter-container" class="max-h-52 overflow-y-auto space-y-0.5 pt-1"></div>
+          </div>
+        </div>
+
+        <div id="filter-mfg-wrapper">
+          <label for="filter-mfg" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+            Manufacturer
+          </label>
+          <select
+            id="filter-mfg"
+            class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none"
+          >
+            <option value="ALL">Semua Pabrikan</option>
+          </select>
+        </div>
+
+        <div class="flex items-end">
+          <button
+            type="button"
+            id="btn-reset-filters"
+            class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl transition flex items-center justify-center gap-1.5 border border-slate-200"
+          >
+            <i class="fa-solid fa-rotate-left text-xs"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
