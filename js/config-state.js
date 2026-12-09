@@ -1,7 +1,7 @@
 const AppConfig = {
   CHART_COLORS: ['#0284c7', '#10b981', '#f59e0b', '#6366f1', '#ec4899', '#14b8a6', '#8b5cf6', '#f43f5e', '#64748b'],
   MONTH_NAMES: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
-  REVIEW_KABEL_FILE: './Cable_System_SKKL.xlsx',
+  REVIEW_KABEL_FILE: './files/Cable_System_SKKL.xlsx',
   REVIEW_KABEL_FALLBACK: [
     { system: 'BSCS (Batam - Singapore)', mfg: 'NEXANS', cableType: 'URC-1', coreType: 'G.654B', coreCount: '24', armoring: 'SA', minWd: 30, maxWd: 45 },
     { system: 'SIBOLGA - NIAS', mfg: 'HMN TECH', cableType: 'LW/LWPSA/DA', coreType: 'G.652', coreCount: '12', armoring: 'DA', minWd: 0, maxWd: 35 }
@@ -31,7 +31,7 @@ const AppState = {
     cable: {
       id: 'cable',
       mode: 'transaction',
-      defaultFile: './v_cable_transaction.csv',
+      defaultFile: './files/v_cable_transaction.csv',
       theme: 'sky',
       data: [],
       columns: [],
@@ -65,7 +65,7 @@ const AppState = {
     kits: {
       id: 'kits',
       mode: 'transaction',
-      defaultFile: './v_kits_transaction.csv',
+      defaultFile: './files/v_kits_transaction.csv',
       theme: 'indigo',
       data: [],
       columns: [],
@@ -101,7 +101,7 @@ const AppState = {
     stock: {
       id: 'stock',
       mode: 'inventory',
-      defaultFile: './v_list_cable.csv',
+      defaultFile: './files/v_list_cable.csv',
       theme: 'teal',
       data: [],
       columns: [],
@@ -141,7 +141,7 @@ const AppState = {
     kits_stock: {
       id: 'kits_stock',
       mode: 'inventory',
-      defaultFile: './v_list_kits.csv',
+      defaultFile: './files/v_list_kits.csv',
       theme: 'emerald',
       data: [],
       columns: [],
