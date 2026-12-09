@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Analitik Depo SKKL</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- SheetJS (XLSX Export) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 flex flex-col">
+
+  <!-- CONTAINER MODUL PARTIAL HTML -->
+  <div id="mount-header"></div>
+  <div id="mount-filter-bar"></div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6">
+    <div id="mount-view-dashboard"></div>
+    <div id="mount-view-explorer"></div>
+    <div id="mount-view-review-kabel"></div>
+    <div id="mount-view-review-kit"></div>
+  </main>
+
+  <div id="mount-footer"></div>
+
+  <!-- MODUL JAVASCRIPT BERDASARKAN FUNGSI -->
+  <script src="./js/config-state.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/data-loader.js"></script>
+  <script src="./js/filter-module.js"></script>
+  <script src="./js/chart-module.js"></script>
+  <script src="./js/recap-module.js"></script>
+  <script src="./js/review-kabel-module.js"></script>
+  <script src="./js/export-module.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
