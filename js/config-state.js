@@ -1,0 +1,182 @@
+const AppConfig = {
+  CHART_COLORS: ['#0284c7', '#10b981', '#f59e0b', '#6366f1', '#ec4899', '#14b8a6', '#8b5cf6', '#f43f5e', '#64748b'],
+  MONTH_NAMES: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+  REVIEW_KABEL_FILE: './Cable_System_SKKL.xlsx',
+  REVIEW_KABEL_FALLBACK: [
+    { system: 'BSCS (Batam - Singapore)', mfg: 'NEXANS', cableType: 'URC-1', coreType: 'G.654B', coreCount: '24', armoring: 'SA', minWd: 30, maxWd: 45 },
+    { system: 'SIBOLGA - NIAS', mfg: 'HMN TECH', cableType: 'LW/LWPSA/DA', coreType: 'G.652', coreCount: '12', armoring: 'DA', minWd: 0, maxWd: 35 }
+  ]
+};
+
+const AppState = {
+  activeModule: 'cable',
+  activeTab: 'dashboard',
+  chartInstances: {},
+  recapCache: {
+    cableTx: { rows: [] },
+    kitsTx: { rows: [] },
+    cableStatus: {
+      spare: { rows: [], depos: [] },
+      remaining: { rows: [], depos: [] },
+      scrap: { rows: [], depos: [] }
+    },
+    kitsPart: { rows: [], depos: [] },
+    kitsAvail: { rows: [] }
+  },
+  reviewKabel: {
+    masterRows: [],
+    sourceLabel: 'Cable_System_SKKL.xlsx'
+  },
+  modules: {
+    cable: {
+      id: 'cable',
+      mode: 'transaction',
+      defaultFile: './v_cable_transaction.csv',
+      theme: 'sky',
+      data: [],
+      columns: [],
+      schema: {
+        dateCol: 'tgl_transaksi',
+        approveCol: 'Tgl Approve',
+        woCol: 'wo_number',
+        jenisCol: 'jenis transaksi',
+        depoCol: 'depo location',
+        mfgCol: 'manufacturer',
+        qtyCol: 'panjang (mtr)',
+        cat1Col: 'cable_type',
+        cat2Col: 'armoring',
+        cat3Col: 'core_type'
+      },
+      isLoading: true,
+      selectedYears: [],
+      selectedJenis: 'ALL',
+      selectedCore: 'ALL',
+      selectedStatus: 'ALL',
+      selectedItemNames: [],
+      selectedPartNums: [],
+      selectedDepos: [],
+      selectedMfg: 'ALL',
+      searchQuery: '',
+      sortKey: 'tgl_transaksi',
+      sortDirection: 'desc',
+      currentPage: 1,
+      rowsPerPage: 15
+    },
+    kits: {
+      id: 'kits',
+      mode: 'transaction',
+      defaultFile: './v_kits_transaction.csv',
+      theme: 'indigo',
+      data: [],
+      columns: [],
+      schema: {
+        dateCol: 'tgl_transaksi',
+        approveCol: 'Tgl Approve',
+        woCol: 'wo_number',
+        jenisCol: 'jenis transaksi',
+        depoCol: 'depo location',
+        mfgCol: 'manufacturer',
+        qtyCol: 'qty',
+        cat1Col: '',
+        cat2Col: '',
+        cat3Col: '',
+        itemNameCol: '',
+        partCol: ''
+      },
+      isLoading: true,
+      selectedYears: [],
+      selectedJenis: 'ALL',
+      selectedCore: 'ALL',
+      selectedStatus: 'ALL',
+      selectedItemNames: [],
+      selectedPartNums: [],
+      selectedDepos: [],
+      selectedMfg: 'ALL',
+      searchQuery: '',
+      sortKey: 'tgl_transaksi',
+      sortDirection: 'desc',
+      currentPage: 1,
+      rowsPerPage: 15
+    },
+    stock: {
+      id: 'stock',
+      mode: 'inventory',
+      defaultFile: './v_list_cable.csv',
+      theme: 'teal',
+      data: [],
+      columns: [],
+      schema: {
+        dateCol: '',
+        approveCol: '',
+        woCol: '',
+        jenisCol: '',
+        depoCol: 'depo location',
+        mfgCol: 'manufacturer',
+        qtyCol: 'panjang (mtr)',
+        cat1Col: 'cable_type',
+        cat2Col: 'armoring',
+        cat3Col: 'core_type',
+        statusCol: 'cable_status',
+        tankInnerCol: 'tank_inner',
+        tankOuterCol: 'tank_outer',
+        tankLevelCol: 'tank_level'
+      },
+      isLoading: true,
+      selectedYears: [],
+      selectedJenis: 'ALL',
+      selectedCore: 'ALL',
+      selectedStatuses: ['spare'],
+      selectedTankInner: 'ALL',
+      selectedTankOuter: 'ALL',
+      selectedItemNames: [],
+      selectedPartNums: [],
+      selectedDepos: [],
+      selectedMfg: 'ALL',
+      searchQuery: '',
+      sortKey: 'tank_level',
+      sortDirection: 'asc',
+      currentPage: 1,
+      rowsPerPage: 15
+    },
+    kits_stock: {
+      id: 'kits_stock',
+      mode: 'inventory',
+      defaultFile: './v_list_kits.csv',
+      theme: 'emerald',
+      data: [],
+      columns: [],
+      schema: {
+        dateCol: '',
+        approveCol: '',
+        woCol: '',
+        jenisCol: '',
+        depoCol: 'depo location',
+        mfgCol: 'manufacturer',
+        qtyCol: 'qty',
+        cat1Col: '',
+        cat2Col: '',
+        cat3Col: '',
+        itemNameCol: '',
+        partCol: '',
+        statusCol: ''
+      },
+      isLoading: true,
+      selectedYears: [],
+      selectedJenis: 'ALL',
+      selectedCore: 'ALL',
+      selectedStatus: 'ALL',
+      selectedItemNames: [],
+      selectedPartNums: [],
+      selectedDepos: [],
+      selectedMfg: 'ALL',
+      searchQuery: '',
+      sortKey: 'depo location',
+      sortDirection: 'asc',
+      currentPage: 1,
+      rowsPerPage: 15
+    }
+  },
+  getCurrentModule() {
+    return this.modules[this.activeModule];
+  }
+};
