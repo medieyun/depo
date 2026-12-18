@@ -155,13 +155,13 @@ const ReviewKabelModule = {
     const cableTypeCol = findCol(['cable_type', 'cable type', 'tipe_kabel'], ['cable_type', 'cable type']) || mod.schema.cat1Col;
     const coreTypeCol = findCol(['core_type', 'core type'], ['core_type', 'core type']) || mod.schema.cat3Col;
     const armoringCol = findCol(['armoring', 'armor'], ['armor']) || mod.schema.cat2Col;
-    const qtyCol = findCol(['panjang (mtr)', 'panjang', 'length'], ['panjang', 'length']) || mod.schema.qtyCol;
+    const qtyCol = findCol(['length (m)', 'length (mtr)', 'panjang (mtr)', 'panjang (m)', 'panjang', 'length'], ['length', 'panjang']) || mod.schema.qtyCol;
     const coreCountCol = cols.find(c => {
       const low = c.toLowerCase().trim();
       return low === '# core' || low === '#core' || low === 'core' || low === 'jumlah_core' || low === 'core_count' || (low.includes('#') && low.includes('core'));
     }) || '';
 
-    const normVal = (v) => String(v ?? '').trim().toLowerCase();
+    const normVal = (v) => String(v ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
     const stockEntries = [];
 
     rows.forEach(r => {
@@ -201,10 +201,16 @@ const ReviewKabelModule = {
         .includes(stockTypeVal);
     };
 
+    const parseCoreNumber = (val) => {
+      const m = String(val ?? '').match(/\d+(?:\.\d+)?/);
+      return m ? parseFloat(m[0]) : NaN;
+    };
+
     return activeMasterRows.map(item => {
       const mfgKey = normVal(item.mfg);
       const coreTypeKey = normVal(item.coreType);
       const coreNumKey = normVal(item.coreCount);
+      const masterCoreNum = parseCoreNumber(item.coreCount);
       const armKey = normVal(item.armoring);
 
       let stockBatam = 0;
@@ -214,7 +220,12 @@ const ReviewKabelModule = {
         if (mfgKey !== st.mfg) return;
         if (!isCableTypeMatch(item.cableType, st.cableType)) return;
         if (coreTypeKey !== st.coreType) return;
-        if (coreNumKey !== st.coreNum) return;
+        const stockCoreNum = parseCoreNumber(st.coreNum);
+        if (!isNaN(masterCoreNum) && !isNaN(stockCoreNum)) {
+          if (stockCoreNum < masterCoreNum) return;
+        } else if (coreNumKey !== st.coreNum) {
+          return;
+        }
         if (armKey !== st.armoring) return;
 
         if (st.isBatam) stockBatam += st.lenM;
