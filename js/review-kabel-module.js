@@ -362,7 +362,7 @@ const ReviewKabelModule = {
             : 'text-emerald-700 font-semibold';
 
       return `
-        <tr class="hover:bg-slate-50/90 transition-colors ${rowBorderCls}">
+        <tr class="hover:bg-slate-200/90 transition-colors ${rowBorderCls}">
           <td class="font-medium text-slate-800 system-link-cell">${this.formatSystemLinkWrapped(row.system)}</td>
           <td class="font-semibold text-slate-700 nowrap-col">${Utils.escapeHtml(row.mfg)}</td>
           <td class="text-center text-slate-700 nowrap-col">${Utils.escapeHtml(row.cableType)}</td>
